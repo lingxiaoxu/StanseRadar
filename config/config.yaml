@@ -1,5 +1,5 @@
 # ═══════════════════════════════════════════════════════════════
-#                    TrendRadar 配置文件
+#                    StanseRadar 配置文件
 # ═══════════════════════════════════════════════════════════════
 
 
@@ -275,17 +275,17 @@ ai_analysis:
 
   # AI 提供商配置
   # 支持的提供商:
-  #   - deepseek: DeepSeek（默认）
+  #   - gemini: Google Gemini（默认）
+  #   - deepseek: DeepSeek
   #   - openai: OpenAI
-  #   - gemini: Google Gemini
   #   - custom: 自定义 OpenAI 兼容接口（需填写完整 base_url）
-  provider: "deepseek"              # 提供商
+  provider: "gemini"                # 提供商（注：Cloud Run环境变量AI_PROVIDER会覆盖此值）
   api_key: ""                       # API Key（建议使用环境变量 AI_API_KEY）
 
-  model: "deepseek-chat"            # 模型名称
+  model: "gemini-2.5-flash"         # 模型名称（注：Cloud Run环境变量AI_MODEL会覆盖此值）
+                                    # Gemini: gemini-2.5-flash, gemini-2.5-pro
                                     # DeepSeek: deepseek-chat, deepseek-reasoner
                                     # OpenAI: o3-mini, o1, gpt-4o
-                                    # Gemini: gemini-2.5-flash, gemini-2.5-pro
 
   base_url: ""                      # 完整 API 地址（可选）
                                     # 留空则使用提供商默认端点
@@ -321,8 +321,8 @@ advanced:
   debug: false
 
   # 版本检查
-  version_check_url: "https://raw.githubusercontent.com/sansan0/TrendRadar/refs/heads/master/version"
-  mcp_version_check_url: "https://raw.githubusercontent.com/sansan0/TrendRadar/refs/heads/master/version_mcp"
+  version_check_url: "https://raw.githubusercontent.com/sansan0/StanseRadar/refs/heads/master/version"
+  mcp_version_check_url: "https://raw.githubusercontent.com/sansan0/StanseRadar/refs/heads/master/version_mcp"
 
   # 爬虫设置
   crawler:

@@ -1,7 +1,7 @@
 #!/bin/bash
 
 echo "╔════════════════════════════════════════╗"
-echo "║  TrendRadar MCP Server (HTTP 模式)    ║"
+echo "║  StanseRadar MCP Server (HTTP 模式)    ║"
 echo "╚════════════════════════════════════════╝"
 echo ""
 

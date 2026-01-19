@@ -1,7 +1,7 @@
 services:
-  trendradar:
-    image: wantcat/trendradar:latest
-    container_name: trendradar
+  stanseradar:
+    image: wantcat/stanseradar:latest
+    container_name: stanseradar
     restart: unless-stopped
 
     ports:
@@ -62,9 +62,9 @@ services:
       - RUN_MODE=${RUN_MODE:-cron}
       - IMMEDIATE_RUN=${IMMEDIATE_RUN:-true}
 
-  trendradar-mcp:
-    image: wantcat/trendradar-mcp:latest
-    container_name: trendradar-mcp
+  stanseradar-mcp:
+    image: wantcat/stanseradar-mcp:latest
+    container_name: stanseradar-mcp
     restart: unless-stopped
 
     ports:

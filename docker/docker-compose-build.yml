@@ -1,9 +1,9 @@
 services:
-  trendradar:
+  stanseradar:
     build:
       context: ..
       dockerfile: docker/Dockerfile
-    container_name: trendradar
+    container_name: stanseradar
     restart: unless-stopped
 
     ports:
@@ -64,11 +64,11 @@ services:
       - RUN_MODE=${RUN_MODE:-cron}
       - IMMEDIATE_RUN=${IMMEDIATE_RUN:-true}
 
-  trendradar-mcp:
+  stanseradar-mcp:
     build:
       context: ..
       dockerfile: docker/Dockerfile.mcp
-    container_name: trendradar-mcp
+    container_name: stanseradar-mcp
     restart: unless-stopped
 
     ports:

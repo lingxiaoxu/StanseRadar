@@ -1,5 +1,5 @@
 """
-TrendRadar MCP Server - FastMCP 2.0 实现
+StanseRadar MCP Server - FastMCP 2.0 实现
 
 使用 FastMCP 2.0 提供生产级 MCP 工具服务器。
 支持 stdio 和 HTTP 两种传输模式。
@@ -23,7 +23,7 @@ from .utils.errors import MCPError
 
 
 # 创建 FastMCP 2.0 应用
-mcp = FastMCP('trendradar-news')
+mcp = FastMCP('stanseradar-news')
 
 # 全局工具实例（在第一次请求时初始化）
 _tools_instances = {}
@@ -92,7 +92,7 @@ async def get_platforms_resource() -> str:
     )
     return json.dumps({
         "platforms": config.get("platforms", []),
-        "description": "TrendRadar 支持的热榜平台列表"
+        "description": "StanseRadar 支持的热榜平台列表"
     }, ensure_ascii=False, indent=2)
 
 
@@ -107,7 +107,7 @@ async def get_rss_feeds_resource() -> str:
     status = await asyncio.to_thread(tools['data'].get_rss_feeds_status)
     return json.dumps({
         "feeds": status.get("today_feeds", {}),
-        "description": "TrendRadar 支持的 RSS 订阅源列表"
+        "description": "StanseRadar 支持的 RSS 订阅源列表"
     }, ensure_ascii=False, indent=2)
 
 
@@ -142,7 +142,7 @@ async def get_keywords_resource() -> str:
     return json.dumps({
         "word_groups": config.get("word_groups", []),
         "total_groups": config.get("total_groups", 0),
-        "description": "TrendRadar 关注词配置"
+        "description": "StanseRadar 关注词配置"
     }, ensure_ascii=False, indent=2)
 
 
@@ -978,11 +978,11 @@ async def check_version(
     proxy_url: Optional[str] = None
 ) -> str:
     """
-    检查版本更新（同时检查 TrendRadar 和 MCP Server）
+    检查版本更新（同时检查 StanseRadar 和 MCP Server）
 
     比较本地版本与 GitHub 远程版本，判断是否需要更新。
     远程版本 URL 从 config.yaml 获取：
-    - version_check_url: TrendRadar 版本
+    - version_check_url: StanseRadar 版本
     - mcp_version_check_url: MCP Server 版本
 
     Args:
@@ -995,7 +995,7 @@ async def check_version(
             - description: 结果描述
             - any_update: 是否有任何组件需要更新
         - data:
-            - trendradar: TrendRadar 版本检查结果
+            - stanseradar: StanseRadar 版本检查结果
                 - name: 组件名称
                 - current_version: 当前本地版本（如 "5.0.0"）
                 - remote_version: 远程最新版本
@@ -1200,7 +1200,7 @@ def run_server(
     # 打印启动信息
     print()
     print("=" * 60)
-    print("  TrendRadar MCP Server - FastMCP 2.0")
+    print("  StanseRadar MCP Server - FastMCP 2.0")
     print("=" * 60)
     print(f"  传输模式: {transport.upper()}")
 
@@ -1275,7 +1275,7 @@ if __name__ == '__main__':
     import argparse
 
     parser = argparse.ArgumentParser(
-        description='TrendRadar MCP Server - 新闻热点聚合 MCP 工具服务器',
+        description='StanseRadar MCP Server - 新闻热点聚合 MCP 工具服务器',
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""
 详细配置教程请查看: README-Cherry-Studio.md

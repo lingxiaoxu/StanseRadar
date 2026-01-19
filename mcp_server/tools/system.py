@@ -92,10 +92,10 @@ class SystemManagementTools:
         try:
             import time
             import yaml
-            from trendradar.crawler.fetcher import DataFetcher
-            from trendradar.storage.local import LocalStorageBackend
-            from trendradar.storage.base import convert_crawl_results_to_news_data
-            from trendradar.utils.time import get_configured_time, format_date_folder, format_time_filename
+            from stanseradar.crawler.fetcher import DataFetcher
+            from stanseradar.storage.local import LocalStorageBackend
+            from stanseradar.storage.base import convert_crawl_results_to_news_data
+            from stanseradar.utils.time import get_configured_time, format_date_folder, format_time_filename
             from ..services.cache_service import get_cache
 
             # 参数验证
@@ -378,9 +378,9 @@ class SystemManagementTools:
         """
         检查版本更新
 
-        同时检查 TrendRadar 和 MCP Server 两个组件的版本更新。
+        同时检查 StanseRadar 和 MCP Server 两个组件的版本更新。
         远程版本 URL 从 config.yaml 获取：
-        - version_check_url: TrendRadar 版本
+        - version_check_url: StanseRadar 版本
         - mcp_version_check_url: MCP Server 版本
 
         Args:
@@ -389,7 +389,7 @@ class SystemManagementTools:
         Returns:
             版本检查结果字典，包含：
             - success: 是否成功
-            - trendradar: TrendRadar 版本检查结果
+            - trendradar: StanseRadar 版本检查结果
             - mcp: MCP Server 版本检查结果
             - any_update: 是否有任何组件需要更新
 
@@ -471,7 +471,7 @@ class SystemManagementTools:
 
         try:
             # 导入本地版本
-            from trendradar import __version__ as trendradar_version
+            from stanseradar import __version__ as stanseradar_version
             from mcp_server import __version__ as mcp_version
 
             # 从配置文件获取远程版本 URL
@@ -489,13 +489,13 @@ class SystemManagementTools:
                 config_data = yaml.safe_load(f)
 
             advanced_config = config_data.get("advanced", {})
-            trendradar_url = advanced_config.get(
+            stanseradar_url = advanced_config.get(
                 "version_check_url",
-                "https://raw.githubusercontent.com/sansan0/TrendRadar/refs/heads/master/version"
+                "https://raw.githubusercontent.com/sansan0/StanseRadar/refs/heads/master/version"
             )
             mcp_url = advanced_config.get(
                 "mcp_version_check_url",
-                "https://raw.githubusercontent.com/sansan0/TrendRadar/refs/heads/master/version_mcp"
+                "https://raw.githubusercontent.com/sansan0/StanseRadar/refs/heads/master/version_mcp"
             )
 
             # 配置代理
@@ -511,8 +511,8 @@ class SystemManagementTools:
             }
 
             # 检查两个版本
-            trendradar_result = check_single_version(
-                "TrendRadar", trendradar_version, trendradar_url, proxies, headers
+            stanseradar_result = check_single_version(
+                "StanseRadar", stanseradar_version, stanseradar_url, proxies, headers
             )
             mcp_result = check_single_version(
                 "MCP Server", mcp_version, mcp_url, proxies, headers
@@ -520,18 +520,18 @@ class SystemManagementTools:
 
             # 判断是否有任何更新
             any_update = (
-                (trendradar_result.get("success") and trendradar_result.get("need_update", False)) or
+                (stanseradar_result.get("success") and stanseradar_result.get("need_update", False)) or
                 (mcp_result.get("success") and mcp_result.get("need_update", False))
             )
 
             return {
                 "success": True,
                 "summary": {
-                    "description": "版本检查结果（TrendRadar + MCP Server）",
+                    "description": "版本检查结果（StanseRadar + MCP Server）",
                     "any_update": any_update
                 },
                 "data": {
-                    "trendradar": trendradar_result,
+                    "stanseradar": stanseradar_result,
                     "mcp": mcp_result,
                     "any_update": any_update
                 }

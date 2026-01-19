@@ -1485,7 +1485,7 @@ Slack is a team collaboration tool, Incoming Webhooks can push messages to Slack
 1. **View Generated URL**:
    - In "Webhook URLs for Your Workspace" section
    - You'll see the newly generated Webhook URL
-   - Format: `https://hooks.slack.com/services/T00000000/B00000000/XXXXXXXXXXXXXXXXXXXXXXXX`
+   - Format: `https://hooks.slack.com/services/YOUR_WORKSPACE/YOUR_CHANNEL/YOUR_TOKEN`
 
 2. **Copy URL**:
    - Click **"Copy"** button on the right of URL
@@ -3089,7 +3089,7 @@ WEWORK_WEBHOOK_URL=https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=xxx;http
 BARK_URL=https://api.day.app/key1;https://api.day.app/key2
 
 # Slack multi-account (2 channels)
-SLACK_WEBHOOK_URL=https://hooks.slack.com/xxx;https://hooks.slack.com/yyy
+SLACK_WEBHOOK_URL=https://hooks.slack.com/YOUR_WEBHOOK;https://hooks.slack.com/yyy
 ```
 
 **Paired Configuration Examples (Telegram and ntfy)**:
@@ -3158,7 +3158,7 @@ WEWORK_WEBHOOK_URL=https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=xxx;http
 BARK_URL=https://api.day.app/key1;https://api.day.app/key2
 
 # Slack multi-account (2 channels)
-SLACK_WEBHOOK_URL=https://hooks.slack.com/xxx;https://hooks.slack.com/yyy
+SLACK_WEBHOOK_URL=https://hooks.slack.com/YOUR_WEBHOOK;https://hooks.slack.com/yyy
 ```
 
 **Paired Configuration Examples (Telegram and ntfy)**:

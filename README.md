@@ -1538,7 +1538,7 @@ GitHub 一键 Fork 即可使用，无需编程基础。
    1. **查看生成的 URL**：
       - 在 "Webhook URLs for Your Workspace" 区域
       - 会看到刚刚生成的 Webhook URL
-      - 格式如：`https://hooks.slack.com/services/T00000000/B00000000/XXXXXXXXXXXXXXXXXXXXXXXX`
+      - 格式如：`https://hooks.slack.com/services/YOUR_WORKSPACE/YOUR_CHANNEL/YOUR_TOKEN`
 
    2. **复制 URL**：
       - 点击 URL 右侧的 **"Copy"** 按钮
@@ -3125,7 +3125,7 @@ WEWORK_WEBHOOK_URL=https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=xxx;http
 BARK_URL=https://api.day.app/key1;https://api.day.app/key2
 
 # Slack多账号（2个频道）
-SLACK_WEBHOOK_URL=https://hooks.slack.com/xxx;https://hooks.slack.com/yyy
+SLACK_WEBHOOK_URL=https://hooks.slack.com/YOUR_WEBHOOK;https://hooks.slack.com/yyy
 ```
 
 **配对配置示例（Telegram 和 ntfy）**：
@@ -3194,7 +3194,7 @@ WEWORK_WEBHOOK_URL=https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=xxx;http
 BARK_URL=https://api.day.app/key1;https://api.day.app/key2
 
 # Slack多账号（2个频道）
-SLACK_WEBHOOK_URL=https://hooks.slack.com/xxx;https://hooks.slack.com/yyy
+SLACK_WEBHOOK_URL=https://hooks.slack.com/YOUR_WEBHOOK;https://hooks.slack.com/yyy
 ```
 
 **配对配置示例（Telegram 和 ntfy）**：

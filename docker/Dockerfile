@@ -3,7 +3,7 @@ FROM python:3.10-slim
 WORKDIR /app
 
 # Latest releases available at https://github.com/aptible/supercronic/releases
-ARG TARGETARCH
+ARG TARGETARCH=amd64
 ENV SUPERCRONIC_VERSION=v0.2.39
 
 RUN set -ex && \
@@ -54,7 +54,8 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
 COPY docker/manage.py .
-COPY trendradar/ ./trendradar/
+COPY stanseradar/ ./stanseradar/
+COPY config/ ./config/
 
 # 复制 entrypoint.sh 并强制转换为 LF 格式
 COPY docker/entrypoint.sh /entrypoint.sh.tmp

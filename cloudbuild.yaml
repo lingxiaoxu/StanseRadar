@@ -1,0 +1,12 @@
+steps:
+  - name: 'gcr.io/cloud-builders/docker'
+    args:
+      - 'build'
+      - '-t'
+      - 'asia-east1-docker.pkg.dev/gen-lang-client-0960644135/stanseradar/app:latest'
+      - '-f'
+      - 'docker/Dockerfile'
+      - '.'
+images:
+  - 'asia-east1-docker.pkg.dev/gen-lang-client-0960644135/stanseradar/app:latest'
+timeout: 600s
